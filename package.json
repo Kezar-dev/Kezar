@@ -1,0 +1,28 @@
+{
+  "name": "kezar-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "up": "tsx packages/core/src/cli.ts up",
+    "init-config": "tsx packages/core/src/cli.ts init",
+    "doctor": "tsx packages/core/src/cli.ts doctor",
+    "status": "tsx packages/core/src/cli.ts status",
+    "export-audit": "tsx packages/core/src/cli.ts export-audit",
+    "trigger": "tsx packages/core/src/cli.ts trigger",
+    "import-openapi": "tsx packages/core/src/cli.ts import-openapi",
+    "mcp": "tsx packages/mcp-proxy/src/index.ts",
+    "demo": "tsx demo/run-scenarios.ts",
+    "sandbox": "tsx demo/sandbox.ts",
+    "capture-media": "tsx demo/capture-media.ts",
+    "build": "node packages/ui/build.mjs && tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"packages/*/src/__tests__/*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "playwright-core": "^1.65.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.8.0"
+  }
+}

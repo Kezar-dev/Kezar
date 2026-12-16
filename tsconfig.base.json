@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "paths": {
+      "@kezar/core": ["./packages/core/src/index.ts"],
+      "@kezar/connectors": ["./packages/connectors/src/index.ts"],
+      "@kezar/mcp-proxy": ["./packages/mcp-proxy/src/index.ts"],
+      "@kezar/sdk": ["./packages/sdk/src/index.ts"]
+    }
+  },
+  "include": ["packages/*/src/**/*.ts", "packages/ui/src/**/*.tsx", "demo/**/*.ts"]
+}

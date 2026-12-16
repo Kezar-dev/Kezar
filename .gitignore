@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.kezar/
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.sandbox
+.kezar-sandbox/
+.superpowers/
+demo/pgdata/

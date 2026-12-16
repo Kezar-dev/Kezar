@@ -1,0 +1,30 @@
+version: 1
+mode: review_required
+
+connectors:
+  postgres:
+    enabled: true
+    forbid_ddl: true
+    require_where_clause: true
+    forbid_delete: true
+    max_rows_affected: 50
+    auto_merge_max_rows: 5
+  stripe:
+    enabled: true
+    max_total_refund_cents: 50000
+    auto_merge_max_refund_cents: 5000
+    forbid_immediate_cancel: false
+  email:
+    enabled: true
+    mode: sink
+    require_approval: true
+    allowed_domains: []
+    block_patterns:
+      - "\\b\\d{3}-\\d{2}-\\d{4}\\b"
+      - "sk_live_|rk_live_|ghp_"
+
+security:
+  unknown_write_tool: block
+  bind_host: 127.0.0.1
+  daemon_port: 4310
+  ui_port: 4311

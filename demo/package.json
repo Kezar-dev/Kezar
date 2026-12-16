@@ -1,0 +1,12 @@
+{
+  "name": "@kezar/demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@kezar/connectors": "workspace:*",
+    "@kezar/core": "workspace:*",
+    "@kezar/mcp-proxy": "workspace:*"
+  }
+}

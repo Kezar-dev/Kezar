@@ -1,0 +1,25 @@
+services:
+  kezar:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "4310:4310"
+      - "4311:4311"
+    volumes:
+      - kezar_data:/data
+      - ./kezar.yaml:/app/kezar.yaml:ro
+    environment:
+      - DATABASE_URL=${DATABASE_URL:-}
+      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY:-}
+      - RESEND_API_KEY=${RESEND_API_KEY:-}
+      - KEZAR_EMAIL_FROM=${KEZAR_EMAIL_FROM:-}
+      - KEZAR_SLACK_WEBHOOK_URL=${KEZAR_SLACK_WEBHOOK_URL:-}
+      - KEZAR_SLACK_SIGNING_SECRET=${KEZAR_SLACK_SIGNING_SECRET:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - KEZAR_AGENT_TOKEN=${KEZAR_AGENT_TOKEN:-}
+      - KEZAR_ADMIN_TOKEN=${KEZAR_ADMIN_TOKEN:-}
+
+volumes:
+  kezar_data:
